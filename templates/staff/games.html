@@ -1,0 +1,13 @@
+{% extends "staff/base.html" %}
+{% block title %}Игры · TWILIGHT{% endblock %}
+{% block h1 %}Игры{% endblock %}
+{% block content %}
+<p><a class="btn btn-primary" href="{% url 'staff:game_new' %}">Добавить игру</a></p>
+<div class="table-wrap"><table>
+<tr><th>Код</th><th>Название</th><th>Жанр</th><th>Установлена на</th><th>В избранном у</th><th></th></tr>
+{% for g in items %}<tr><td class="mono">{{ g.game_code }}</td><td>{{ g.game_title }}</td><td>{{ g.genre }}</td><td>{{ g.installed_count }}</td><td>{{ g.fans_count }}</td>
+<td class="row-actions"><a class="btn btn-ghost" href="{% url 'staff:game_edit' g.game_id %}">Изменить</a>
+<form method="post" action="{% url 'staff:game_delete' g.game_id %}">{% csrf_token %}<button class="btn btn-ghost" type="submit" onclick="return confirm('Удалить игру? Связи с компьютерами и избранным удалятся каскадно.')">Удалить</button></form></td></tr>{% endfor %}
+</table></div>
+<p class="small">Игры связаны с компьютерами и клиентами таблицами-связками (M:N), поэтому при удалении игры эти связи удаляются каскадно.</p>
+{% endblock %}
